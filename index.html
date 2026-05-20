@@ -9,8 +9,14 @@
    </head>
    <body>
        <h1>My E-Commerce Store</h1>
-       <div id="admin-form"></div>
+       <div id="admin-form">
+    <h3>Admin: Add a New Product</h3>
+    <input type="text" id="p-name" placeholder="Product Name">
+    <input type="number" id="p-price" placeholder="Price">
+    <button onclick="createProduct()">Save Product</button>
+</div>
        <div id="catalog"><h2>Products</h2></div>
+       
 
        <script>
 
@@ -26,6 +32,26 @@ function renderProducts() {
     });
 }
 renderProducts(); // Run the function immediately when the page loads
+
+function createProduct() {
+    const nameInput = document.getElementById('p-name');
+    const priceInput = document.getElementById('p-price');
+
+    // Make sure the user actually typed something
+    if(nameInput.value && priceInput.value) {
+        const newProduct = {
+            id: Date.now(), // Creates a unique ID using the timestamp
+            name: nameInput.value,
+            price: Number(priceInput.value)
+        };
+        products.push(newProduct);
+        renderProducts(); // Refresh the screen list with our new item!
+        
+        // Clear the input fields for the next entry
+        nameInput.value = ''; 
+        priceInput.value = '';
+    }
+}
 
            // Our database
            let products = [
