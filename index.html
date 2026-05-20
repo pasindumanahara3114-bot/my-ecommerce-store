@@ -37,6 +37,7 @@
                 const card = document.createElement('div');
                 card.className = 'product-card';
                 card.innerHTML = `
+                <button class="admin-btn" onclick="updatePrice(${item.id})">Update Price</button>
                     <h3>${item.name}</h3>
                     <p>Price: $${item.price}</p>
                     <button onclick="deleteProduct(${item.id})">Delete</button>
@@ -72,6 +73,19 @@
 
         // Initial render on page load
         renderProducts();
+
+function updatePrice(id) {
+    const newPrice = prompt("Enter the new price for this item:");
+    if (newPrice && !isNaN(newPrice)) {
+        const product = products.find(item => item.id === id);
+        if (product) {
+            product.price = Number(newPrice);
+            renderProducts(); // Refresh layout
+        }
+    }
+}
+
+
     </script>
 </body>
 </html>
