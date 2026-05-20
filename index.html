@@ -1,74 +1,77 @@
 <!DOCTYPE html>
-   <html lang="en">
-   <head>
-       <title>My E-Commerce App</title>
-       <style>
-           body { font-family: sans-serif; background: #fafafa; padding: 20px; }
-           .product-card { background: white; padding: 15px; margin: 10px 0; border: 1px solid #ddd; }
-       </style>
-   </head>
-   <body>
-       <h1><h1>✨ Fashion Guys  ✨</h1></h1>
-       <div id="admin-form">
-    <h3>Admin: Add a New Product</h3>
-    <input type="text" id="p-name" placeholder="Product Name">
-    <input type="number" id="p-price" placeholder="Price">
-    <button onclick="createProduct()">Save Product</button>
-</div>
-       <div id="catalog"><h2>Products</h2></div>
-       
-
-       <script>
-
-function renderProducts() {
-    const catalog = document.getElementById('catalog');
-    catalog.innerHTML = '<h2>Products</h2>'; // Clear old elements before rendering
+<html lang="en">
+<head>
+    <title>My E-Commerce App</title>
+    <style>
+        body { font-family: sans-serif; background: #fafafa; padding: 20px; }
+        .product-card { background: white; padding: 15px; margin: 10px 0; border: 1px solid #ddd; border-radius: 5px; }
+        button { background: #ff4d4d; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+        .admin-btn { background: #4ca4ff; }
+    </style>
+</head>
+<body>
+    <h1>✨ Fashion Guys ✨</h1>
     
-    products.forEach(item => {
-        const card = document.createElement('div');
-        card.className = 'product-card';
-        card.innerHTML = `
-    <h3>${item.name}</h3>
-    <p>Price: $${item.price}</p>
-    <button onclick="deleteProduct(${item.id})">Delete</button>
-`;
-        catalog.appendChild(card);
-    });
-}
-renderProducts(); // Run the function immediately when the page loads
+    <div id="admin-form">
+        <h3>Admin: Add a New Product</h3>
+        <input type="text" id="p-name" placeholder="Product Name">
+        <input type="number" id="p-price" placeholder="Price">
+        <button class="admin-btn" onclick="createProduct()">Save Product</button>
+    </div>
 
-function createProduct() {
-    const nameInput = document.getElementById('p-name');
-    const priceInput = document.getElementById('p-price');
+    <div id="catalog"><h2>Products</h2></div>
 
-    // Make sure the user actually typed something
-    if(nameInput.value && priceInput.value) {
-        const newProduct = {
-            id: Date.now(), // Creates a unique ID using the timestamp
-            name: nameInput.value,
-            price: Number(priceInput.value)
-        };
-        products.push(newProduct);
-        renderProducts(); // Refresh the screen list with our new item!
-        
-        // Clear the input fields for the next entry
-        nameInput.value = ''; 
-        priceInput.value = '';
-    }
-}
+    <script>
+        // Database array
+        let products = [
+            { id: 1, name: "Laptop", price: 999 },
+            { id: 2, name: "Mouse", price: 25 }
+        ];
 
-           // Our database
-           let products = [
-               { id: 1, name: "Laptop", price: 999 },
-               { id: 2, name: "Mouse", price: 25 }
-           ];
+        // READ Operation
+        function renderProducts() {
+            const catalog = document.getElementById('catalog');
+            catalog.innerHTML = '<h2>Products</h2>'; 
+            
+            products.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <h3>${item.name}</h3>
+                    <p>Price: $${item.price}</p>
+                    <button onclick="deleteProduct(${item.id})">Delete</button>
+                `;
+                catalog.appendChild(card);
+            });
+        }
 
-           function deleteProduct(id) {
-    // Filter out the product that matches the clicked ID
-    products = products.filter(item => item.id !== id);
-    renderProducts(); // Refresh the list on screen
-}
+        // CREATE Operation
+        function createProduct() {
+            const nameInput = document.getElementById('p-name');
+            const priceInput = document.getElementById('p-price');
 
-       </script>
-   </body>
-   </html>
+            if(nameInput.value && priceInput.value) {
+                const newProduct = {
+                    id: Date.now(),
+                    name: nameInput.value,
+                    price: Number(priceInput.value)
+                };
+                products.push(newProduct);
+                renderProducts();
+                
+                nameInput.value = ''; 
+                priceInput.value = '';
+            }
+        }
+
+        // DELETE Operation
+        function deleteProduct(id) {
+            products = products.filter(item => item.id !== id);
+            renderProducts();
+        }
+
+        // Initial render on page load
+        renderProducts();
+    </script>
+</body>
+</html>
